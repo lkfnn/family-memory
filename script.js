@@ -32,9 +32,9 @@ const familyTree = {
 const epitaph = `人非父母者，安知养育之恩。父德深厚，亲友尽知。母行贤淑，广传乡邻。
 人皆喜位高财富，誉盈于身。亲则耿直刚正，嫉恶如仇，淡泊名利。
 先父幼年丧母，国难避陕，学医中专，陕建汽运职医四十余载。
-克己敬业，始终一贯，死而后已。
+克己敬业，始终贯一，死而后已。
 先母三岁丧父，年十七随夫嗣继长门。
-内侍失明婆母，哺育吾辈，外应运动接高潮，有定额，身心俱瘁，然面虽苍而身不弯，事虽繁而章不紊。
+内侍失明婆母，哺育吾辈，外应运动接高潮，出勤有定额，身心俱瘁，然面虽苍而身不弯，事虽繁而章不紊。
 扫盲肄业竟终生不辍，年八旬仍手不释卷。
 父母一生，秦晋两居，备受艰辛，惟勤惟俭，身正及人，功德可歌，每忆愧泣。
 为彰祖风，刻石以记。`;
@@ -98,24 +98,47 @@ function initFamilyTree() {
   
   let isDragging = false;
   let startX, startY, startViewX, startViewY;
-  const originalWidth = 1100;
-  const originalHeight = 1100;
+  const baseWidth = 1100;
+  const baseHeight = 800;
+  let currentScale = 1;
+  let minScale = 0.5;
+  let maxScale = 2;
+  let viewX = 0;
+  let viewY = 0;
+  let viewWidth = baseWidth;
+  let viewHeight = baseHeight;
+  
+  let initialPinchDistance = 0;
+  let initialScale = 1;
+  let initialViewX = 0;
+  let initialViewY = 0;
+  
+  function updateViewBox() {
+    svg.setAttribute('viewBox', `${viewX} ${viewY} ${viewWidth} ${viewHeight}`);
+  }
+  
+  function getTouchDistance(touch1, touch2) {
+    const dx = touch1.clientX - touch2.clientX;
+    const dy = touch1.clientY - touch2.clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
   
   svg.addEventListener('mousedown', (e) => {
     isDragging = true;
     startX = e.clientX;
     startY = e.clientY;
-    const viewBox = svg.getAttribute('viewBox').split(' ').map(Number);
-    startViewX = viewBox[0];
-    startViewY = viewBox[1];
+    startViewX = viewX;
+    startViewY = viewY;
     svg.style.cursor = 'grabbing';
   });
   
   svg.addEventListener('mousemove', (e) => {
     if (!isDragging) return;
-    const dx = (e.clientX - startX) * (originalWidth / svg.clientWidth);
-    const dy = (e.clientY - startY) * (originalHeight / svg.clientHeight);
-    svg.setAttribute('viewBox', `${startViewX - dx} ${startViewY - dy} ${originalWidth} ${originalHeight}`);
+    const dx = (e.clientX - startX) * (viewWidth / svg.clientWidth);
+    const dy = (e.clientY - startY) * (viewHeight / svg.clientHeight);
+    viewX = startViewX - dx;
+    viewY = startViewY - dy;
+    updateViewBox();
   });
   
   svg.addEventListener('mouseup', () => {
@@ -128,23 +151,76 @@ function initFamilyTree() {
     svg.style.cursor = 'grab';
   });
   
+  svg.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const zoomFactor = e.deltaY > 0 ? 0.9 : 1.1;
+    const newScale = Math.max(minScale, Math.min(maxScale, currentScale * zoomFactor));
+    
+    if (newScale !== currentScale) {
+      const rect = svg.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+      
+      const scaleChange = newScale / currentScale;
+      
+      viewX = viewX + (mouseX / svg.clientWidth) * viewWidth * (1 - 1 / scaleChange);
+      viewY = viewY + (mouseY / svg.clientHeight) * viewHeight * (1 - 1 / scaleChange);
+      viewWidth = baseWidth / newScale;
+      viewHeight = baseHeight / newScale;
+      currentScale = newScale;
+      
+      updateViewBox();
+    }
+  });
+  
   svg.addEventListener('touchstart', (e) => {
     if (e.touches.length === 1) {
       isDragging = true;
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
-      const viewBox = svg.getAttribute('viewBox').split(' ').map(Number);
-      startViewX = viewBox[0];
-      startViewY = viewBox[1];
+      startViewX = viewX;
+      startViewY = viewY;
+    } else if (e.touches.length === 2) {
+      isDragging = false;
+      initialPinchDistance = getTouchDistance(e.touches[0], e.touches[1]);
+      initialScale = currentScale;
+      initialViewX = viewX;
+      initialViewY = viewY;
     }
   });
   
   svg.addEventListener('touchmove', (e) => {
-    if (!isDragging || e.touches.length !== 1) return;
     e.preventDefault();
-    const dx = (e.touches[0].clientX - startX) * (originalWidth / svg.clientWidth);
-    const dy = (e.touches[0].clientY - startY) * (originalHeight / svg.clientHeight);
-    svg.setAttribute('viewBox', `${startViewX - dx} ${startViewY - dy} ${originalWidth} ${originalHeight}`);
+    
+    if (e.touches.length === 1 && isDragging) {
+      const dx = (e.touches[0].clientX - startX) * (viewWidth / svg.clientWidth);
+      const dy = (e.touches[0].clientY - startY) * (viewHeight / svg.clientHeight);
+      viewX = startViewX - dx;
+      viewY = startViewY - dy;
+      updateViewBox();
+    } else if (e.touches.length === 2) {
+      const currentDistance = getTouchDistance(e.touches[0], e.touches[1]);
+      const scaleRatio = currentDistance / initialPinchDistance;
+      const newScale = Math.max(minScale, Math.min(maxScale, initialScale * scaleRatio));
+      
+      if (newScale !== currentScale) {
+        const centerX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const centerY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        const rect = svg.getBoundingClientRect();
+        const normalizedCenterX = (centerX - rect.left) / svg.clientWidth;
+        const normalizedCenterY = (centerY - rect.top) / svg.clientHeight;
+        
+        const scaleChange = newScale / initialScale;
+        
+        viewX = initialViewX + normalizedCenterX * (baseWidth / initialScale) * (1 - 1 / scaleChange);
+        viewY = initialViewY + normalizedCenterY * (baseHeight / initialScale) * (1 - 1 / scaleChange);
+        viewWidth = baseWidth / newScale;
+        viewHeight = baseHeight / newScale;
+        currentScale = newScale;
+        
+        updateViewBox();
+      }
+    }
   });
   
   svg.addEventListener('touchend', () => {
@@ -160,13 +236,13 @@ function initFamilyTree() {
 
 function renderFamilyTree(svg) {
   const width = 1100;
-  const height = 1100;
+  const height = 800;
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
   svg.innerHTML = '';
   
-  const genY = [80, 250, 450, 680];
+  const genY = [60, 200, 350, 500];
   const cardWidth = 90;
-  const cardHeight = 45;
+  const cardHeight = 50;
   const cardGap = 25;
   
   const nodes = [];
@@ -343,9 +419,9 @@ function renderFamilyTree(svg) {
     
     const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     text.setAttribute('x', node.x + node.width / 2);
-    text.setAttribute('y', node.y + node.height / 2 + 4);
+    text.setAttribute('y', node.y + node.height / 2 + 5);
     text.setAttribute('text-anchor', 'middle');
-    text.setAttribute('font-size', '12px');
+    text.setAttribute('font-size', '14px');
     text.textContent = node.name;
     
     group.appendChild(rect);

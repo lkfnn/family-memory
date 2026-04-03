@@ -386,7 +386,6 @@ body {
 .family-tree-container {
     max-width: 100%;
     overflow: auto;
-    padding: 20px;
 }
 
 .tree-svg {
