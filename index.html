@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家族记忆</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="cyber-container">
+        <canvas id="petals-canvas" class="petals-canvas"></canvas>
+        <div class="scanline"></div>
+        <div class="grid-overlay"></div>
+        
+        <nav class="cyber-nav">
+            <div class="nav-logo">
+                <span class="logo-text">家族记忆</span>
+                <span class="logo-glow"></span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-page="home">
+                    <span class="btn-icon">⌂</span>
+                    <span class="btn-text">主页</span>
+                </button>
+                <button class="nav-btn" data-page="epitaph">
+                    <span class="btn-icon">◉</span>
+                    <span class="btn-text">墓志铭</span>
+                </button>
+                <button class="nav-btn" data-page="family-tree">
+                    <span class="btn-icon">◈</span>
+                    <span class="btn-text">关系图谱</span>
+                </button>
+                <button class="nav-btn" data-page="memorial">
+                    <span class="btn-icon">✦</span>
+                    <span class="btn-text">代际关系</span>
+                </button>
+            </div>
+        </nav>
+
+        <main class="cyber-main">
+            <div id="home-page" class="cyber-page active">
+                <div class="hologram-section">
+                    <div class="hologram-border">
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-left"></div>
+                        <div class="corner bottom-right"></div>
+                        
+                        <div class="tombstone-display">
+                            <div class="tombstone-image cyber-frame">
+                                <div class="image-placeholder">
+                                    <img src="./00.jpg" >
+                                </div>
+                            </div>
+                            
+                            <div class="tombstone-info-cyber">
+                                <h1 class="deceased-name-cyber">
+                                    <span class="cyber-text">显考李府讳邻沣</span>
+                                    <span class="separator">|</span>
+                                    <span class="cyber-text">显妣李太君淑芳</span>
+                                </h1>
+                                
+                                <div class="dates-grid-cyber">
+                                    <div class="date-item-cyber">
+                                        <span class="date-label-cyber">先父 生于</span>
+                                        <span class="date-value-cyber">1929年农历九月初十</span>
+                                    </div>
+                                    <div class="date-item-cyber">
+                                        <span class="date-label-cyber">先父 卒于</span>
+                                        <span class="date-value-cyber">1996年正月廿八日</span>
+                                    </div>
+                                    <div class="date-item-cyber">
+                                        <span class="date-label-cyber">先母 生于</span>
+                                        <span class="date-value-cyber">1929年农历腊月廿四</span>
+                                    </div>
+                                    <div class="date-item-cyber">
+                                        <span class="date-label-cyber">先母 卒于</span>
+                                        <span class="date-value-cyber">2011年正月三十日</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="erected-date">
+                                    <span class="erected-label">立碑日期</span>
+                                    <span class="erected-value">公元二零一四年农历正月三十日</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">◈</div>
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">世代传承</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">◉</div>
+                        <div class="stat-value">18</div>
+                        <div class="stat-label">家族成员</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✦</div>
+                        <div class="stat-value">85</div>
+                        <div class="stat-label">年家族史</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="family-tree-page" class="cyber-page">
+                <div class="page-header-cyber">
+                    <h2 class="page-title-cyber">
+                        <span class="title-decoration">&lt;</span>
+                        家族关系图谱
+                        <span class="title-decoration">/&gt;</span>
+                    </h2>
+                    <div class="legend-cyber">
+                        <div class="legend-item">
+                            <span class="legend-dot gen1"></span>
+                            <span class="legend-text">第一代</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot gen2"></span>
+                            <span class="legend-text">第二代</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot gen3"></span>
+                            <span class="legend-text">第三代</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot gen4"></span>
+                            <span class="legend-text">第四代</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="family-tree-container">
+                    <svg id="family-tree-svg" class="tree-svg"></svg>
+                </div>
+                
+                <div id="person-detail" class="detail-panel hidden">
+                    <div class="detail-header">
+                        <span class="detail-title">人物详情</span>
+                        <button class="close-detail">&times;</button>
+                    </div>
+                    <div class="detail-content">
+                        <div class="detail-name"></div>
+                        <div class="detail-info"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="epitaph-page" class="cyber-page">
+                <div class="page-header-cyber">
+                    <h2 class="page-title-cyber">
+                        <span class="title-decoration">&lt;</span>
+                        墓志铭
+                        <span class="title-decoration">/&gt;</span>
+                    </h2>
+                </div>
+                
+                <div class="epitaph-container">
+                    <div class="epitaph-frame">
+                        <div class="epitaph-scanline"></div>
+                        <div class="epitaph-text-wrapper">
+                            <span id="epitaph-text" class="epitaph-text"></span>
+                            <span class="typing-cursor"></span>
+                        </div>
+                    </div>
+                    <button id="replay-epitaph" class="cyber-button">
+                        <span class="btn-glow"></span>
+                        <span class="btn-content">重新播放</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="memorial-page" class="cyber-page">
+                <div class="memorial-content">
+                    <div id="name-selection" class="name-selection">
+                        <div class="generation-section">
+                            <h3 class="gen-title gen1-color">第一代</h3>
+                            <div class="name-grid" data-gen="1"></div>
+                        </div>
+                        <div class="generation-section">
+                            <h3 class="gen-title gen2-color">第二代</h3>
+                            <div class="name-grid" data-gen="2"></div>
+                        </div>
+                        <div class="generation-section">
+                            <h3 class="gen-title gen3-color">第三代</h3>
+                            <div class="name-grid" data-gen="3"></div>
+                        </div>
+                        <div class="generation-section">
+                            <h3 class="gen-title gen4-color">第四代</h3>
+                            <div class="name-grid" data-gen="4"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="memorial-animation" class="memorial-animation hidden">
+                        <div class="hologram-memorial">
+                            <div class="memorial-name"></div>
+                            <div class="data-streams">
+                                <div class="stream stream-1"></div>
+                                <div class="stream stream-2"></div>
+                                <div class="stream stream-3"></div>
+                            </div>
+                            <div class="memorial-message">永远怀念</div>
+                        </div>
+                        <button id="back-to-selection" class="cyber-button">
+                            <span class="btn-glow"></span>
+                            <span class="btn-content">返回选择</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

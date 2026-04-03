@@ -1,0 +1,827 @@
+:root {
+    --color-white: #ffffff;
+    --color-yellow: #ffff00;
+    --color-gray: #666666;
+    --color-gray-light: #999999;
+    --dark-bg: #000000;
+    --dark-secondary: #0a0a0a;
+    --dark-tertiary: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #888888;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'SimSun', 'KaiTi', serif;
+    background: var(--dark-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+.cyber-container {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.scanline {
+    display: none;
+}
+
+.grid-overlay {
+    display: none;
+}
+
+.cyber-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.95);
+    border-bottom: 1px solid var(--color-white);
+    z-index: 100;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    position: relative;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-white);
+    letter-spacing: 3px;
+}
+
+.logo-glow {
+    display: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid var(--color-white);
+    color: var(--color-white);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: left 0.5s ease;
+}
+
+.nav-btn:hover::before {
+    left: 100%;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-btn.active {
+    background: var(--color-white);
+    color: var(--dark-bg);
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+.cyber-main {
+    padding-top: 100px;
+    padding-bottom: 30px;
+    min-height: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.cyber-page {
+    display: none;
+    padding: 30px;
+    min-height: calc(100vh - 130px);
+    animation: pageIn 0.5s ease-out;
+}
+
+.cyber-page.active {
+    display: block;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hologram-section {
+    max-width: 900px;
+    margin: 0 auto 40px;
+}
+
+.hologram-border {
+    position: relative;
+    background: rgba(26, 26, 26, 0.9);
+    border: 1px solid var(--color-white);
+    padding: 30px;
+}
+
+.corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-white);
+}
+
+.corner.top-left {
+    top: -1px;
+    left: -1px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.corner.top-right {
+    top: -1px;
+    right: -1px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.corner.bottom-left {
+    bottom: -1px;
+    left: -1px;
+    border-right: none;
+    border-top: none;
+}
+
+.corner.bottom-right {
+    bottom: -1px;
+    right: -1px;
+    border-left: none;
+    border-top: none;
+}
+
+.tombstone-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.tombstone-image {
+    position: relative;
+}
+
+.image-placeholder {
+    width: 200px;
+    height: 250px;
+    background: var(--dark-tertiary);
+    border: 2px solid var(--color-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tech-icon {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.scan-effect {
+    display: none;
+}
+
+.tombstone-info-cyber {
+    width: 100%;
+    text-align: center;
+}
+
+.deceased-name-cyber {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.cyber-text {
+    color: var(--color-white);
+    letter-spacing: 3px;
+}
+
+.separator {
+    color: var(--color-gray);
+}
+
+.dates-grid-cyber {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.date-item-cyber {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.date-label-cyber {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.date-value-cyber {
+    color: var(--color-white);
+    font-size: 1.1rem;
+}
+
+.erected-date {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.erected-label {
+    color: var(--text-secondary);
+}
+
+.erected-value {
+    color: var(--color-white);
+}
+
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    background: var(--dark-tertiary);
+    border: 1px solid var(--color-white);
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.stat-icon {
+    font-size: 2rem;
+    color: var(--color-white);
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--color-white);
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.page-header-cyber {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-title-cyber {
+    font-size: 2rem;
+    color: var(--color-white);
+    letter-spacing: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.title-decoration {
+    color: var(--color-gray);
+}
+
+.legend-cyber {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.legend-dot.gen1 { background: var(--color-white); }
+.legend-dot.gen2 { background: var(--color-white); }
+.legend-dot.gen3 { background: var(--color-white); }
+.legend-dot.gen4 { background: var(--color-white); }
+
+.legend-text {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.family-tree-container {
+    max-width: 100%;
+    overflow: auto;
+    padding: 20px;
+}
+
+.tree-svg {
+    width: 100%;
+    min-height: 800px;
+    touch-action: none;
+}
+
+.tree-node {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tree-node:hover {
+    filter: brightness(1.3);
+}
+
+.tree-node rect {
+    stroke: var(--color-white);
+    stroke-width: 2;
+    fill: var(--dark-tertiary);
+}
+
+.tree-node text {
+    font-family: 'SimSun', 'KaiTi', serif;
+    font-size: 13px;
+    fill: var(--color-white);
+}
+
+.tree-link {
+    stroke: var(--color-white);
+    stroke-width: 2;
+    fill: none;
+}
+
+.detail-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(26, 26, 26, 0.98);
+    border: 2px solid var(--color-white);
+    padding: 30px;
+    min-width: 300px;
+    z-index: 200;
+    animation: panelIn 0.3s ease-out;
+}
+
+.detail-panel.hidden {
+    display: none;
+}
+
+@keyframes panelIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--color-white);
+}
+
+.detail-title {
+    color: var(--color-white);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.close-detail {
+    background: transparent;
+    border: none;
+    color: var(--color-white);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-detail:hover {
+    color: var(--color-gray);
+    transform: rotate(90deg);
+}
+
+.detail-name {
+    font-size: 1.5rem;
+    color: var(--color-white);
+    margin-bottom: 15px;
+}
+
+.detail-info {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.epitaph-container {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.epitaph-frame {
+    position: relative;
+    background: var(--dark-tertiary);
+    border: 2px solid var(--color-white);
+    padding: 50px;
+    margin-bottom: 30px;
+    min-height: 550px;
+    text-align: left;
+}
+
+.epitaph-scanline {
+    display: none;
+}
+
+.epitaph-text-wrapper {
+    display: inline;
+}
+
+.epitaph-text {
+    font-size: 1.3rem;
+    line-height: 2.2;
+    color: var(--color-white);
+    white-space: pre-wrap;
+}
+
+.typing-cursor {
+    display: inline-block;
+    width: 10px;
+    height: 1.5em;
+    background: var(--color-white);
+    animation: blink 0.7s infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.cyber-button {
+    position: relative;
+    background: transparent;
+    border: 2px solid var(--color-white);
+    color: var(--color-white);
+    padding: 15px 40px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.cyber-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: left 0.5s ease;
+}
+
+.cyber-button:hover::before {
+    left: 100%;
+}
+
+.cyber-button:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-glow {
+    display: none;
+}
+
+.petals-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.memorial-content {
+    position: relative;
+    z-index: 2;
+    min-height: calc(100vh - 200px);
+}
+
+.name-selection {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.generation-section {
+    margin-bottom: 30px;
+}
+
+.gen-title {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    padding-left: 10px;
+    border-left: 3px solid var(--color-white);
+    color: var(--color-white);
+}
+
+.gen1-color { color: var(--color-white); border-color: var(--color-white); }
+.gen2-color { color: var(--color-white); border-color: var(--color-white); }
+.gen3-color { color: var(--color-white); border-color: var(--color-white); }
+.gen4-color { color: var(--color-white); border-color: var(--color-white); }
+
+.name-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: flex-start;
+}
+
+.name-couple {
+    display: flex;
+    gap: 15px;
+}
+
+.name-card {
+    background: var(--dark-tertiary);
+    border: 1px solid var(--color-white);
+    padding: 15px 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--color-white);
+    min-width: 100px;
+    max-width: 150px;
+}
+
+.name-card.gen1 { border-color: var(--color-white); color: var(--color-white); }
+.name-card.gen2 { border-color: var(--color-white); color: var(--color-white); }
+.name-card.gen3 { border-color: var(--color-white); color: var(--color-white); }
+.name-card.gen4 { border-color: var(--color-white); color: var(--color-white); }
+
+.name-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.memorial-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.memorial-animation.hidden {
+    display: none;
+}
+
+.hologram-memorial {
+    position: relative;
+    max-width: 600px;
+    width: 90%;
+    padding: 60px 40px;
+    background: var(--dark-tertiary);
+    border: 2px solid var(--color-white);
+    overflow: hidden;
+    text-align: center;
+}
+
+.memorial-name {
+    font-size: 2.5rem;
+    color: var(--color-white);
+    margin-bottom: 30px;
+    letter-spacing: 5px;
+}
+
+.data-streams {
+    display: none;
+}
+
+.memorial-message {
+    font-size: 1.5rem;
+    color: var(--color-white);
+    letter-spacing: 10px;
+}
+
+@media (max-width: 768px) {
+    .cyber-nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .nav-btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .cyber-main {
+        padding-top: 150px;
+    }
+    
+    .cyber-page {
+        padding: 15px;
+    }
+    
+    .dates-grid-cyber {
+        grid-template-columns: 1fr;
+    }
+    
+    .quick-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .deceased-name-cyber {
+        font-size: 1.3rem;
+    }
+    
+    .page-title-cyber {
+        font-size: 1.4rem;
+    }
+    
+    .name-grid {
+        justify-content: center;
+    }
+    
+    .name-card {
+        padding: 12px 20px;
+        min-width: 100px;
+    }
+    
+    .epitaph-frame {
+        padding: 30px 20px;
+    }
+    
+    .epitaph-text {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .name-couple {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .name-card {
+        flex: 1;
+        max-width: calc(50% - 8px);
+        padding: 10px 15px;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-text {
+        font-size: 1.2rem;
+    }
+    
+    .nav-btn {
+        padding: 6px 10px;
+    }
+    
+    .tombstone-display {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+    
+    .tombstone-info-cyber {
+        width: 100%;
+    }
+    
+    .deceased-name-cyber {
+        font-size: 1.1rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .deceased-name-cyber .separator {
+        display: none;
+    }
+    
+    .dates-grid-cyber {
+        gap: 10px;
+    }
+    
+    .date-item-cyber {
+        font-size: 0.9rem;
+    }
+    
+    .tree-svg {
+        max-height: 400px;
+    }
+    
+    .memorial-name {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .memorial-message {
+        font-size: 1rem;
+        letter-spacing: 5px;
+    }
+    
+    .hologram-memorial {
+        padding: 40px 20px;
+    }
+    
+    .btn-text {
+        display: none;
+    }
+    
+    .btn-icon {
+        font-size: 1.5rem;
+    }
+}
